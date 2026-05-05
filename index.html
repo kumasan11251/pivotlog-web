@@ -3,106 +3,685 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cloudflare Pagesテスト用</title>
+    <meta
+      name="description"
+      content="PivotLog | 残りの人生時間を可視化し、毎日の振り返り日記を通じて意識的な生き方を支援するモバイルアプリ"
+    />
+    <meta name="theme-color" content="#8B9D83" />
+    <title>PivotLog — 人生の時間を、もっと意識的に</title>
+
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="PivotLog — 人生の時間を、もっと意識的に"
+    />
+    <meta
+      property="og:description"
+      content="残りの人生時間を可視化し、毎日の振り返り日記を通じて意識的な生き方を支援するモバイルアプリ"
+    />
+    <meta property="og:image" content="./logo.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+      :root {
+        --color-primary: #8b9d83;
+        --color-primary-dark: #6e7e66;
+        --color-primary-light: #b5c5ad;
+        --color-primary-soft: #eef1ec;
+        --color-bg: #f8f8f5;
+        --color-surface: #ffffff;
+        --color-text: #2d2d2d;
+        --color-text-muted: #6b6b6b;
+        --color-border: #e5e5e0;
+        --shadow-sm: 0 2px 8px rgba(45, 45, 45, 0.04);
+        --shadow-md: 0 8px 24px rgba(45, 45, 45, 0.06);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --max-width: 980px;
+      }
+
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        font-family: "Inter", sans-serif;
-        background: #f8f9fa;
-        color: #333;
-        line-height: 1.6;
+        font-family:
+          "Noto Sans JP",
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.75;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html[lang="en"] body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+
+      a {
+        color: var(--color-primary-dark);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ───── Layout ───── */
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ───── Header ───── */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(248, 248, 245, 0.92);
+        backdrop-filter: saturate(180%) blur(8px);
+        -webkit-backdrop-filter: saturate(180%) blur(8px);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .site-header .container {
         display: flex;
-        flex-direction: column;
-        min-height: 100vh;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
       }
-      header {
-        background: linear-gradient(135deg, #4f46e5, #3b82f6);
-        color: #fff;
-        padding: 3rem 2rem;
-        text-align: center;
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--color-text);
       }
-      header h1 {
-        font-size: 2.5rem;
-      }
-      header p {
-        font-size: 1.2rem;
-        opacity: 0.9;
-      }
-      main {
-        flex: 1;
-        padding: 2rem;
-        max-width: 960px;
-        margin: auto;
-      }
-      .section {
-        background: #fff;
-        border-radius: 12px;
-        padding: 2rem;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
-        transition: transform 0.3s;
-      }
-      .section:hover {
-        transform: translateY(-4px);
-      }
-      .cta-button {
-        display: inline-block;
-        margin-top: 1rem;
-        background: #4f46e5;
-        color: #fff;
-        padding: 0.75rem 1.5rem;
-        font-weight: 600;
-        border: none;
+      .brand-mark {
+        width: 32px;
+        height: 32px;
         border-radius: 8px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        background: var(--color-primary-soft);
+        border-radius: 999px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .lang-switch button {
+        border: none;
+        background: transparent;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+        padding: 6px 14px;
+        border-radius: 999px;
         cursor: pointer;
-        transition: background 0.3s;
+        transition:
+          background 0.2s,
+          color 0.2s;
       }
-      .cta-button:hover {
-        background: #3730a3;
+      .lang-switch button[aria-pressed="true"] {
+        background: var(--color-primary);
+        color: #fff;
       }
-      footer {
+
+      /* ───── Hero ───── */
+      .hero {
+        padding: 96px 0 80px;
         text-align: center;
-        font-size: 0.9rem;
-        padding: 1rem;
-        color: #888;
+      }
+      .hero-eyebrow {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--color-primary-dark);
+        background: var(--color-primary-soft);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.3;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin-bottom: 24px;
+      }
+      .hero p {
+        font-size: 1.1rem;
+        color: var(--color-text-muted);
+        max-width: 640px;
+        margin: 0 auto 40px;
+      }
+      .store-badges {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .store-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        background: var(--color-text);
+        color: #fff;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .store-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        text-decoration: none;
+      }
+      .store-badge svg {
+        width: 22px;
+        height: 22px;
+      }
+      .store-badge .small {
+        display: block;
+        font-size: 0.7rem;
+        opacity: 0.75;
+        font-weight: 400;
+      }
+      .store-badge .big {
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      /* ───── Sections ───── */
+      section {
+        padding: 80px 0;
+      }
+      .section-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .section-lead {
+        text-align: center;
+        color: var(--color-text-muted);
+        max-width: 600px;
+        margin: 0 auto 56px;
+      }
+
+      /* ───── Features ───── */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      .feature {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 28px 24px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--color-primary-soft);
+        color: var(--color-primary-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+      .feature h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .feature p {
+        font-size: 0.93rem;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+      }
+
+      /* ───── Business info ───── */
+      .business {
+        background: var(--color-primary-soft);
+      }
+      .info-table {
+        background: var(--color-surface);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+      .info-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .info-row:last-child {
+        border-bottom: none;
+      }
+      .info-row dt {
+        background: #fafaf7;
+        padding: 18px 24px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--color-text);
+        border-right: 1px solid var(--color-border);
+      }
+      .info-row dd {
+        padding: 18px 24px;
+        font-size: 0.95rem;
+        color: var(--color-text);
+      }
+      .info-row dd a {
+        word-break: break-all;
+      }
+      @media (max-width: 640px) {
+        .info-row {
+          grid-template-columns: 1fr;
+        }
+        .info-row dt {
+          padding: 12px 20px;
+          border-right: none;
+          border-bottom: 1px solid var(--color-border);
+        }
+        .info-row dd {
+          padding: 16px 20px;
+        }
+      }
+
+      /* ───── Footer ───── */
+      .site-footer {
+        padding: 40px 0 56px;
+        border-top: 1px solid var(--color-border);
+        text-align: center;
+        font-size: 0.88rem;
+        color: var(--color-text-muted);
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .footer-links a {
+        color: var(--color-text);
+      }
+
+      /* ───── i18n visibility ───── */
+      html[lang="ja"] [data-i18n="en"] {
+        display: none;
+      }
+      html[lang="en"] [data-i18n="ja"] {
+        display: none;
       }
     </style>
   </head>
+
   <body>
-    <header>
-      <h1>Cloudflare Pagesテスト</h1>
-      <p>これはCloudflare Pagesの紹介で使用するサンプルサイトです</p>
+    <header class="site-header">
+      <div class="container">
+        <a href="#" class="brand">
+          <img class="brand-mark" src="./logo.png" alt="PivotLog logo" />
+          <span>PivotLog</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="ja" aria-pressed="true">
+            日本語
+          </button>
+          <button type="button" data-lang="en" aria-pressed="false">
+            English
+          </button>
+        </div>
+      </div>
     </header>
 
     <main>
-      <section class="section">
-        <h2>このページについて</h2>
-        <p>
-          このサイトはHTML/CSS/JavaScriptだけで構成されており、Cloudflare
-          Pagesで無料でホスティングされています。
-        </p>
-        <button class="cta-button" id="alertBtn">もっと知る</button>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <span class="hero-eyebrow" data-i18n="ja"
+            >人生の時間を、もっと意識的に</span
+          >
+          <span class="hero-eyebrow" data-i18n="en"
+            >Live your time, mindfully</span
+          >
+
+          <h1 data-i18n="ja">
+            残りの人生時間を可視化し、<br />
+            毎日の小さな気づきを積み重ねる。
+          </h1>
+          <h1 data-i18n="en">
+            Visualize your remaining lifetime,<br />
+            one small reflection at a time.
+          </h1>
+
+          <p data-i18n="ja">
+            PivotLog は、目標寿命までのカウントダウンと、3
+            つの問いによる振り返り日記で、毎日を「何となく」から「意識的に」へと変えるモバイルアプリです。
+          </p>
+          <p data-i18n="en">
+            PivotLog is a mobile app that helps you live more intentionally — by
+            counting down to your target lifespan and guiding daily reflection
+            with three simple questions.
+          </p>
+
+          <div class="store-badges">
+            <a
+              class="store-badge"
+              href="https://apps.apple.com/jp/app/pivotlog/id6760384852"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M17.05 12.04c-.03-2.86 2.34-4.24 2.45-4.31-1.34-1.96-3.42-2.23-4.16-2.26-1.77-.18-3.45 1.04-4.35 1.04-.91 0-2.29-1.02-3.77-.99-1.94.03-3.73 1.13-4.73 2.86-2.02 3.5-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.59 2.9 1.45-.06 1.99-.93 3.74-.93 1.74 0 2.24.93 3.77.9 1.56-.03 2.54-1.42 3.49-2.81 1.1-1.61 1.55-3.18 1.58-3.26-.03-.02-3.03-1.16-3.06-4.64zM14.4 3.85c.79-.96 1.33-2.29 1.18-3.62-1.14.05-2.53.76-3.35 1.71-.73.84-1.38 2.2-1.21 3.5 1.27.1 2.58-.65 3.38-1.59z"
+                />
+              </svg>
+              <span>
+                <span class="small" data-i18n="ja"
+                  >App Store でダウンロード</span
+                >
+                <span class="small" data-i18n="en">Download on the</span>
+                <span class="big">App Store</span>
+              </span>
+            </a>
+
+            <a
+              class="store-badge"
+              href="https://play.google.com/store/apps/details?id=com.kumasan11251.pivotlog"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.81c-.32.34-.51.86-.51 1.55v17.29c0 .69.19 1.21.51 1.54l.06.06L13.4 12.5v-.01-.01L3.67 1.75l-.06.06zM17.6 16.81l-3.25-3.26v-.01-.01l3.26-3.27.07.04 3.85 2.19c1.1.62 1.1 1.64 0 2.27l-3.86 2.19-.07.05zm-.43.43L13.83 13.91 3.97 23.78c.36.38.95.43 1.62.05l11.58-6.59"
+                />
+              </svg>
+              <span>
+                <span class="small" data-i18n="ja"
+                  >Google Play で手に入れよう</span
+                >
+                <span class="small" data-i18n="en">Get it on</span>
+                <span class="big">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
       </section>
 
-      <section class="section">
-        <h2>使い方</h2>
-        <ol>
-          <li>このファイルをGitHubにpush</li>
-          <li>Cloudflare Pagesに接続</li>
-          <li>数秒でサイトが公開されます</li>
-        </ol>
+      <!-- Features -->
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title" data-i18n="ja">事業内容・サービス紹介</h2>
+          <h2 class="section-title" data-i18n="en">What we do</h2>
+
+          <p class="section-lead" data-i18n="ja">
+            PivotLog
+            は、個人向けモバイルアプリの企画・開発・運営を行う事業です。代表サービスである
+            PivotLog
+            アプリは、以下のような機能を通じて、ユーザーの「意識的な生き方」を支援します。
+          </p>
+          <p class="section-lead" data-i18n="en">
+            PivotLog plans, develops, and operates mobile apps for individuals.
+            Our flagship product, the PivotLog app, supports a more intentional
+            way of living through the following features.
+          </p>
+
+          <div class="features">
+            <article class="feature">
+              <div class="feature-icon">⏳</div>
+              <h3 data-i18n="ja">残り時間の可視化</h3>
+              <h3 data-i18n="en">Lifetime countdown</h3>
+              <p data-i18n="ja">
+                目標寿命までの残り時間を日数・時間で可視化。「いつか」を「いま」に変える、最初のひと押しを。
+              </p>
+              <p data-i18n="en">
+                See your remaining time as days and hours, turning a vague
+                "someday" into a tangible "today."
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon">📓</div>
+              <h3 data-i18n="ja">3 つの問いの日記</h3>
+              <h3 data-i18n="en">Three-question journal</h3>
+              <p data-i18n="ja">
+                「よかったこと」「ちょっとした後悔」「明日やりたいこと」。1 日 3
+                行で、振り返りが続けられる設計です。
+              </p>
+              <p data-i18n="en">
+                "What was good," "small regrets," and "tomorrow's intentions" —
+                three short lines a day to keep reflection sustainable.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon">✨</div>
+              <h3 data-i18n="ja">AI による週次・月次インサイト</h3>
+              <h3 data-i18n="en">Weekly &amp; monthly AI insights</h3>
+              <p data-i18n="ja">
+                自分では気づきにくい傾向や変化を、AI
+                がやさしくフィードバック。新しい視点で自分と向き合えます。
+              </p>
+              <p data-i18n="en">
+                AI gently surfaces patterns and changes that are hard to notice
+                yourself, offering a new perspective on your own days.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature-icon">🔔</div>
+              <h3 data-i18n="ja">リマインダー＆ウィジェット</h3>
+              <h3 data-i18n="en">Reminders &amp; widgets</h3>
+              <p data-i18n="ja">
+                通知でそっと記録を後押しし、iOS / Android
+                のホーム画面ウィジェットで残り時間をいつでも目に。
+              </p>
+              <p data-i18n="en">
+                Gentle reminder notifications, plus iOS and Android home-screen
+                widgets so your remaining time is always in sight.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business / Operator info -->
+      <section class="business" id="operator">
+        <div class="container">
+          <h2 class="section-title" data-i18n="ja">運営者情報</h2>
+          <h2 class="section-title" data-i18n="en">Operator information</h2>
+
+          <p class="section-lead" data-i18n="ja">
+            特定商取引法に基づく表記に準じ、運営者情報を掲載しています。
+          </p>
+          <p class="section-lead" data-i18n="en">
+            The following information is disclosed in accordance with Japan's
+            Act on Specified Commercial Transactions.
+          </p>
+
+          <dl class="info-table">
+            <div class="info-row">
+              <dt data-i18n="ja">屋号</dt>
+              <dt data-i18n="en">Business name</dt>
+              <dd>PivotLog</dd>
+            </div>
+            <div class="info-row">
+              <dt data-i18n="ja">運営形態</dt>
+              <dt data-i18n="en">Business form</dt>
+              <dd data-i18n="ja">個人事業主</dd>
+              <dd data-i18n="en">Sole proprietorship (Japan)</dd>
+            </div>
+            <div class="info-row">
+              <dt data-i18n="ja">所在地</dt>
+              <dt data-i18n="en">Address</dt>
+              <dd data-i18n="ja">
+                〒651-0084<br />
+                兵庫県神戸市中央区磯辺通1丁目1番18号<br />
+                カサベラ国際プラザビル707号室
+              </dd>
+              <dd data-i18n="en">
+                Casabella Kokusai Plaza Bldg. 707,<br />
+                1-1-18 Isobedori, Chuo-ku, Kobe,<br />
+                Hyogo 651-0084, Japan
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt data-i18n="ja">お問い合わせ</dt>
+              <dt data-i18n="en">Contact</dt>
+              <dd>
+                <a href="mailto:support@pivotlog.app">support@pivotlog.app</a>
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt data-i18n="ja">事業内容</dt>
+              <dt data-i18n="en">Business activities</dt>
+              <dd data-i18n="ja">モバイルアプリケーションの企画・開発・運営</dd>
+              <dd data-i18n="en">
+                Planning, development, and operation of mobile applications
+              </dd>
+            </div>
+            <div class="info-row">
+              <dt data-i18n="ja">提供サービス</dt>
+              <dt data-i18n="en">Services</dt>
+              <dd>
+                <a
+                  href="https://apps.apple.com/jp/app/pivotlog/id6760384852"
+                  target="_blank"
+                  rel="noopener"
+                  >PivotLog (App Store)</a
+                ><br />
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.kumasan11251.pivotlog"
+                  target="_blank"
+                  rel="noopener"
+                  >PivotLog (Google Play)</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
       </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-links">
+          <a
+            href="https://kumasan11251.github.io/PivotLog/privacy/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="ja"
+            >プライバシーポリシー</a
+          >
+          <a
+            href="https://kumasan11251.github.io/PivotLog/privacy/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="en"
+            >Privacy Policy</a
+          >
+          <a
+            href="https://kumasan11251.github.io/PivotLog/terms/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="ja"
+            >利用規約</a
+          >
+          <a
+            href="https://kumasan11251.github.io/PivotLog/terms/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="en"
+            >Terms of Service</a
+          >
+          <a href="mailto:support@pivotlog.app">support@pivotlog.app</a>
+        </div>
+        <div>© <span id="year"></span> PivotLog. All rights reserved.</div>
+      </div>
+    </footer>
+
     <script>
-      document.getElementById("alertBtn").addEventListener("click", () => {
-        alert("参考になったら「いいね」をお願いします!");
-      });
+      (function () {
+        const html = document.documentElement;
+        const buttons = document.querySelectorAll(".lang-switch button");
+
+        const setLang = (lang) => {
+          html.setAttribute("lang", lang);
+          buttons.forEach((b) => {
+            b.setAttribute(
+              "aria-pressed",
+              b.dataset.lang === lang ? "true" : "false",
+            );
+          });
+          try {
+            localStorage.setItem("pivotlog_lang", lang);
+          } catch (e) {
+            /* ignore */
+          }
+        };
+
+        const saved = (() => {
+          try {
+            return localStorage.getItem("pivotlog_lang");
+          } catch (e) {
+            return null;
+          }
+        })();
+        const initial =
+          saved ||
+          (navigator.language && navigator.language.startsWith("ja")
+            ? "ja"
+            : "en");
+        setLang(initial);
+
+        buttons.forEach((b) => {
+          b.addEventListener("click", () => setLang(b.dataset.lang));
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
     </script>
   </body>
 </html>
